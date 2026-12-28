@@ -4,7 +4,7 @@ Dokumen status kerja. Sumber kebenaran fitur tetap
 `Blueprint Full-Stack Aplikasi Gantt Chart (untuk AI Agent).md`.
 Jika sesi terputus, lanjutkan dari item pertama yang belum dicentang.
 
-Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
+Terakhir diperbarui: 2026-12-28 (akhir Fase 6).
 
 ## 1. Checklist fase
 
@@ -19,7 +19,7 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 - [x] `.gitignore` dan `.env.example`
 - [x] `PROGRESS.md` berisi checklist fase dan acceptance
 
-**Gate Fase 0**: `npm install` dan `npm run typecheck` sukses — **LOLOS** (lihat Bagian 9).
+**Gate Fase 0**: `npm install` dan `npm run typecheck` sukses — **LOLOS** (lihat Bagian 10).
 
 ### Fase 1 — Mesin inti (`shared`)
 
@@ -34,7 +34,7 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 - [x] `index.ts` mengekspor seluruh mesin
 - [x] Unit test seluruh fungsi murni termasuk semua vektor uji 6.11 (80 test, 7 file)
 
-**Gate Fase 1**: `npm test -w shared` lolos — **LOLOS** (80/80 test, lihat Bagian 8).
+**Gate Fase 1**: `npm test -w shared` lolos — **LOLOS** (80/80 test, lihat Bagian 9).
 
 ### Fase 2 — Backend
 
@@ -48,7 +48,7 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 - [x] `.env` lokal berisi `JWT_SECRET` acak; server gagal start bila `JWT_SECRET` kosong
 - [x] Test integrasi Supertest dengan database SQLite terpisah (6 file, 35 test)
 
-**Gate Fase 2**: typecheck dan test server lolos, `npm run db:seed` berhasil — **LOLOS** (lihat Bagian 7).
+**Gate Fase 2**: typecheck dan test server lolos, `npm run db:seed` berhasil — **LOLOS** (lihat Bagian 8).
 
 ### Fase 3 — Frontend
 
@@ -64,7 +64,7 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 - [x] Test komponen jsdom (bar Gantt + panah FS/SS dari data seed, validasi form tugas, node kritis PERT) — 3 file, 11 test
 - [x] Fase 4 menambah test komponen dialog tugas (hapus + konfirmasi) — total 4 file, 13 test client
 
-**Gate Fase 3**: typecheck, test, dan build client lolos — **LOLOS** (lihat Bagian 6).
+**Gate Fase 3**: typecheck, test, dan build client lolos — **LOLOS** (lihat Bagian 7).
 
 ### Fase 4 — Integrasi dan verifikasi
 
@@ -72,7 +72,7 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 - [x] `npm run dev`: `http://localhost:3001/api/health` dan `http://localhost:5173` merespons
 - [x] Seluruh Acceptance Checklist Bagian 12 ditandai (diverifikasi lewat API dan UI)
 
-**Gate Fase 4**: keempat perintah verifikasi lolos dan checklist tercentang — **LOLOS** (lihat Bagian 5).
+**Gate Fase 4**: keempat perintah verifikasi lolos dan checklist tercentang — **LOLOS** (lihat Bagian 6).
 
 ### Fase 5 — Rapikan sebelum push
 
@@ -81,14 +81,16 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 - [x] Pemindaian rahasia dan file terabaikan: tidak ada token/kunci privat; hanya placeholder di `.env.example` dan password akun demo/fixture test yang memang terdokumentasi
 - [x] Simulasi `git init` di direktori sementara: hanya file sumber yang ter-track; `.env`, `*.db`, `node_modules`, `dist`, dan `coverage` terabaikan
 
-**Gate Fase 5**: `.gitignore` dan pemindaian lolos; `git status` sebenarnya baru bisa dijalankan setelah `git init` di Fase 6 (lihat Bagian 4).
+**Gate Fase 5**: `.gitignore` dan pemindaian lolos; `git status` sebenarnya baru bisa dijalankan setelah `git init` di Fase 6 (lihat Bagian 5).
 
 ### Fase 6 — Push ke GitHub
 
-- [ ] URL repository diberikan manusia
-- [ ] `git init`, commit awal, `git push -u origin main`
+- [x] URL repository diberikan manusia: `https://github.com/EkaAyuu/gantt-project-app.git`
+      — repo kosong `gantt-project-app.` (titik di akhir) di akun pengguna di-rename menjadi `gantt-project-app` atas persetujuan pengguna
+- [x] `git init`, commit awal (`bc5cee9`), `git branch -M main`, `git remote add origin`, `git push -u origin main`
+- [x] Commit dokumentasi Fase 6 (`PROGRESS.md`) di-push ke `origin/main`
 
-**Gate Fase 6**: `git log` menunjukkan commit dan push sukses — belum dijalankan.
+**Gate Fase 6**: `git log` menunjukkan commit dan `git push` sukses — **LOLOS** (lihat Bagian 4).
 
 ## 2. Acceptance checklist (Bagian 12)
 
@@ -126,7 +128,7 @@ Terakhir diperbarui: 2026-12-28 (akhir Fase 5).
 **Repository**
 
 - [x] Ada folder `src` di tiap workspace, `package.json`, dan `README.md`
-- [x] `node_modules`, `.env`, dan file database tidak ikut ter-commit — diverifikasi dengan repo sementara di Fase 5: `.env`, `*.db`, `node_modules`, `dist`, `coverage` terabaikan (commit sebenarnya di Fase 6)
+- [x] `node_modules`, `.env`, dan file database tidak ikut ter-commit — diverifikasi di repo sementara (Fase 5) dan pada tree `origin/main` setelah push (Fase 6): 111 file, tanpa `.env`, `*.db`, `node_modules`, `dist`, maupun `coverage`
 - [x] `npm run typecheck`, `npm test`, dan `npm run build` lolos tanpa error
 
 ## 3. Struktur kerangka saat ini
@@ -154,7 +156,26 @@ client/package.json     @gantt/client  → index.html, vite.config.ts, vitest.co
     src/styles/          index.css (token Tailwind v4)
 ```
 
-## 4. Catatan verifikasi Fase 5 (2026-12-28)
+## 4. Catatan verifikasi Fase 6 (2026-12-28)
+
+| Langkah | Hasil |
+| --- | --- |
+| `git init` | Repo dibuat di root proyek (branch awal `master`), lalu `git branch -M main` |
+| Pemeriksaan staged | 111 file; tidak ada `.env`, `*.db`, `node_modules`, `dist`, atau `coverage`; `.env.example` tetap ikut |
+| Commit awal | `bc5cee9` — "Initial commit: Gantt Chart project management app" |
+| Remote | `origin` → `https://github.com/EkaAyuu/gantt-project-app.git` (fetch dan push) |
+| `git push -u origin main` | Sukses: `* [new branch] main -> main`, upstream `origin/main` terpasang |
+| Verifikasi remote | `git ls-remote origin main` = `bc5cee9b3757e7d6f6cbd9f6c7ad7939bee5e455`; `git ls-tree -r origin/main` berisi 111 file dan bersih dari file terlarang |
+| Status kerja | `git status --short --branch` bersih (`## main...origin/main`) |
+
+Catatan: push pertama gagal (`Repository not found`) karena repo di akun pengguna bernama
+`gantt-project-app.` (titik di akhir). Setelah dicek lewat API GitHub dan dikonfirmasi
+pengguna, repo kosong tersebut di-rename menjadi `gantt-project-app`, lalu push berhasil.
+
+Dokumentasi ini diperbarui lewat commit terpisah setelah push awal dan di-push ulang ke
+`origin/main`.
+
+## 5. Catatan verifikasi Fase 5 (2026-12-28)
 
 | Pemeriksaan | Hasil |
 | --- | --- |
@@ -171,7 +192,7 @@ Catatan: `git init` belum dijalankan (tetap di Fase 6 sesuai instruksi), sehingg
 sebenarnya diverifikasi lewat simulasi repo sementara. Tidak ada file proyek yang diubah
 selain `README.md` dan `PROGRESS.md` pada fase ini.
 
-## 5. Catatan verifikasi Fase 4 (2026-12-28)
+## 6. Catatan verifikasi Fase 4 (2026-12-28)
 
 Gate dijalankan berurutan dari root setelah `npm install`:
 
@@ -211,7 +232,7 @@ tanpa proyek) dihapus lewat Prisma; database development kini hanya berisi akun 
 beserta proyek seed. Server dev dan Chrome headless sudah dihentikan (port
 3001/5173/9222 bebas).
 
-## 6. Catatan verifikasi Fase 3 (2026-12-28)
+## 7. Catatan verifikasi Fase 3 (2026-12-28)
 
 | Perintah | Hasil |
 | --- | --- |
@@ -230,7 +251,7 @@ Belum diverifikasi di Fase 3: Acceptance Checklist Bagian 12 secara menyeluruh d
 alur drag/resize lewat pointer sungguhan (baru diuji lewat data dan smoke render);
 keduanya dijadwalkan di Fase 4.
 
-## 7. Catatan verifikasi Fase 2 (2026-12-28)
+## 8. Catatan verifikasi Fase 2 (2026-12-28)
 
 | Perintah | Hasil |
 | --- | --- |
@@ -249,7 +270,7 @@ ditolak. Skema update kini ditulis eksplisit tanpa default.
 Saat Fase 2 selesai belum ada UI client; UI kini tersedia (Fase 3). Belum ada:
 verifikasi seluruh Acceptance Checklist (Fase 4) dan README (Fase 5).
 
-## 8. Catatan verifikasi Fase 1 (2026-12-28)
+## 9. Catatan verifikasi Fase 1 (2026-12-28)
 
 | Perintah | Hasil |
 | --- | --- |
@@ -266,7 +287,7 @@ selesai 2026-10-28; CPM A/B/C/D menghasilkan PE = 8, A/C/D kritis, B float 3.
 Belum ada: pemakaian mesin oleh server/client (Fase 2–3), test integrasi, dan
 tampilan antarmuka.
 
-## 9. Catatan verifikasi Fase 0 (2026-12-28)
+## 10. Catatan verifikasi Fase 0 (2026-12-28)
 
 Dijalankan di Node v24.22.1 / npm 11.19.1 (Windows, bash):
 
@@ -281,7 +302,7 @@ Dijalankan di Node v24.22.1 / npm 11.19.1 (Windows, bash):
 Belum diverifikasi pada Fase 0: `npm test` (belum ada test), `db:*` (Prisma belum ada),
 dan tampilan aplikasi sesungguhnya (masih halaman placeholder).
 
-## 10. Asumsi dan catatan
+## 11. Asumsi dan catatan
 
 - Nama paket workspace: `@gantt/shared`, `@gantt/server`, `@gantt/client`; folder tetap `shared`, `server`, `client`.
 - Tailwind CSS v4 dengan plugin `@tailwindcss/vite` (blueprint tidak mematok versi). Token warna/tipografi DESIGN.md ada di `client/src/styles/index.css` (brand teal, neutral tinted, radius 6/10/16, shadow sm/md/lg, font Inter).
@@ -306,4 +327,4 @@ dan tampilan aplikasi sesungguhnya (masih halaman placeholder).
 - Halaman Tim memakai `GET /projects/:id/analysis` untuk biaya dan peringatan over-alokasi, halaman Kalender memakai snapshot proyek dan katalog hari yang sama dengan endpoint kalender.
 - Test komponen client memakai fixture yang mencerminkan jadwal seed (proyek mulai 2026-10-19, akhir pekan Sabtu–Minggu) dan merender komponen murni tanpa jaringan.
 - Tidak ada mode gelap: DESIGN.md memintanya hanya bila diminta, dan brief tidak memintanya.
-- Repository Git belum diinisialisasi (sesuai rencana Fase 6).
+- Repository Git sudah diinisialisasi dan di-push ke `https://github.com/EkaAyuu/gantt-project-app` (branch `main`); repo awalnya bernama `gantt-project-app.` dan di-rename atas persetujuan pengguna.
