@@ -1,0 +1,23 @@
+{
+  "name": "gantt-project-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @gantt/shared && concurrently -n shared,server,client -c blue,green,magenta \"npm:dev -w @gantt/shared\" \"npm:dev -w @gantt/server\" \"npm:dev -w @gantt/client\"",
+    "build": "npm run build -w @gantt/shared && npm run build -w @gantt/server && npm run build -w @gantt/client",
+    "typecheck": "npm run build -w @gantt/shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:migrate": "npm run db:migrate -w @gantt/server",
+    "db:seed": "npm run db:seed -w @gantt/server",
+    "db:reset": "npm run db:reset -w @gantt/server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
