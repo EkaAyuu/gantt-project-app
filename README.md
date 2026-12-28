@@ -210,3 +210,7 @@ jadwal mengembalikan `{ "tasks": [...] }` berisi seluruh tugas terbaru.
   hanya dibuat oleh `npm run db:seed` di database lokal.
 
 Status pengerjaan per fase dan catatan verifikasi ada di [`PROGRESS.md`](PROGRESS.md).
+
+## Tampilan Aplikasi (Screenshot)
+<img width="959" height="497" alt="Screenshot 2026-12-28 162755" src="https://github.com/user-attachments/assets/ea345337-cc39-4785-a778-64601e100845" />
+<img width="952" height="492" alt="Screenshot 2026-12-28 162816" src="https://github.com/user-attachments/assets/da60663e-8bcf-4f30-9131-7b3ee36158c3" />
